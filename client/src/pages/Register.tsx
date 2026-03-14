@@ -26,6 +26,7 @@ function Register() {
     );
     
     toast.success(result.data.message);
+     navigate('/')
   } catch (error) {
     toast.error("Something went wrong ❌");
     console.error(error);
@@ -41,7 +42,9 @@ const googleSignup = async () => {
 
    await axios.post(serverUrl + 'user/google',{name,email},{withCredentials:true})
    toast.success('google auth success')
+    navigate('/')
  } catch (error) {
+  console.log(error)
   toast.error('google auth fail')
  }
 }

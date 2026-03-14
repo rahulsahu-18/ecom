@@ -1,10 +1,10 @@
-import { createContext, ReactNode } from "react";
+import { createContext, type ReactNode } from "react";
 
-type AuthContextType = {
-  serverUrl: string;
+ type AuthContextType = {
+  serverUrl?: string;
 };
 
-export const AuthDataContext = createContext<AuthContextType | null>(null);
+export const AuthDataContext = createContext<AuthContextType>({});
 
 type Props = {
   children: ReactNode;

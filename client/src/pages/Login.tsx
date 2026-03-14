@@ -5,6 +5,8 @@ import { useContext, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { AuthDataContext } from "../context/AuthContext";
+import { signInWithPopup } from "firebase/auth";
+import { auth, provider } from "../utils/firebase";
 
 function Login() {
   const navigate = useNavigate();
@@ -22,11 +24,26 @@ function Login() {
         { withCredentials: true }
       );
       toast.success('login successfully');
+      navigate('/')
     } catch (error) {
       toast.error("Something went wrong ❌");
       console.error(error);
     }
    }
+   const googleSignup = async () => {
+ try {
+   const response = await signInWithPopup(auth,provider);
+   let user = response.user
+   let name = user.displayName
+   let email = user.email
+
+   await axios.post(serverUrl + 'user/google',{name,email},{withCredentials:true})
+   toast.success('google auth success')
+    navigate('/')
+ } catch (error) {
+  toast.error('google auth fail')
+ }
+}
   return (
     <div className="w-[100vw] h-[100vh] bg-gradient-to-l from-[#141414] to-[#0c2025] text-white flex flex-col items-center justify-start">
   
@@ -39,7 +56,7 @@ function Login() {
   </div>
 
   <div className="w-[100%] h-[100px] flex items-center justify-center flex-col gap-[10px]">
-    <span className="text-[25px] font-semibold">Registration Page</span>
+    <span className="text-[25px] font-semibold">Login Page</span>
     <span className="text-[16px]">
       Welcome to OneCart, Place your order
     </span>
@@ -51,7 +68,7 @@ function Login() {
   onSubmit={handleLogin}
   className="w-[90%] h-[90%] flex flex-col items-center justify-start gap-[20px]"
 >
-  <div className="w-[90%] h-[50px] bg-[#42656cae] rounded-lg flex items-center justify-center gap-[10px] py-[20px] cursor-pointer">
+  <div onClick={googleSignup} className="w-[90%] h-[50px] cursor-pointer bg-[#42656cae] rounded-lg flex items-center justify-center gap-[10px] py-[20px] cursor-pointer">
     <img src={google} alt="" className="w-[20px]" />
     Login with Google
   </div>
