@@ -10,3 +10,14 @@ interface IGetUser {
     success:boolean,
     message:string
 }
+
+interface HeroData {
+  text1: string
+  text2: string
+}
+
+interface HeroProps {
+  heroData: HeroData
+  heroCount: number
+  setHeroCount: React.Dispatch<React.SetStateAction<number>>
+}

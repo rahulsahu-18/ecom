@@ -4,17 +4,22 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 
-export type AuthContextType = {};
+interface AuthContextType {
+  userData: IUser | undefined;
+  setUserData: React.Dispatch<React.SetStateAction<IUser | undefined>>;
+  getCurrentUser: () => Promise<void>;
+}
 type Props = {
   children: ReactNode;
 };
-const userDataContext = createContext<AuthContextType | null>(null);
+export const userDataContext = createContext<AuthContextType | null>(null);
 
 function UserContext({ children }: Props) {
     const navigate = useNavigate();
   const [userData, setUserData] = useState<IUser | undefined>();
   const { serverUrl } = useContext(AuthDataContext);
   
+
 
   const getCurrentUser = async () => {
     try {
@@ -27,10 +32,8 @@ function UserContext({ children }: Props) {
     } catch (error) {
         setUserData(undefined)
         toast.error('login again sumething went worng')
-        navigate('/login');
     }
   };
-
   useEffect(()=>{
     getCurrentUser();
   },[])
